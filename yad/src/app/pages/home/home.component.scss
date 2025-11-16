@@ -1,0 +1,556 @@
+@use 'sass:color';
+@use '../../../styles' as *;
+
+// ... (Keep existing mission-section, featured-programs styles the same)
+
+// ====================================
+// MAKE A DIFFERENCE SECTION
+// ====================================
+.make-difference-section {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, #f8fffe 0%, #f0f9f8 100%);
+
+  .difference-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .difference-text {
+    .section-badge {
+      display: inline-block;
+      background: $primary;
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: $dark;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, $dark 0%, $primary 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .difference-description {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #666;
+      margin-bottom: 2.5rem;
+    }
+
+    .difference-options {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+
+      .difference-option {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1.5rem;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+
+        &:hover {
+          transform: translateX(8px);
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .option-icon {
+          font-size: 2rem;
+          flex-shrink: 0;
+        }
+
+        .option-content {
+          flex: 1;
+
+          h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: $dark;
+            margin: 0 0 0.5rem 0;
+          }
+
+          p {
+            color: #666;
+            margin: 0 0 0.5rem 0;
+            font-size: 0.95rem;
+          }
+
+          .option-impact {
+            color: $primary;
+            font-size: 0.85rem;
+            font-weight: 600;
+          }
+        }
+      }
+    }
+
+    .difference-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+
+      .difference-btn {
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        min-width: 140px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: none;
+        cursor: pointer;
+
+        svg {
+          width: 16px;
+          height: 16px;
+          transition: transform 0.3s ease;
+        }
+
+        &:hover svg {
+          transform: translateX(3px);
+        }
+
+        &.primary {
+          background: $primary;
+          color: white;
+
+          &:hover {
+            background: color.adjust($primary, $lightness: -10%);
+            transform: translateY(-2px);
+          }
+        }
+
+        &.outline {
+          background: transparent;
+          color: $primary;
+          border: 2px solid $primary;
+
+          &:hover {
+            background: $primary;
+            color: white;
+            transform: translateY(-2px);
+          }
+        }
+      }
+    }
+  }
+
+  .difference-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    .impact-stats {
+      display: flex;
+      justify-content: space-between;
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+
+      .impact-stat {
+        text-align: center;
+
+        .stat-number {
+          font-size: 2.5rem;
+          font-weight: 700;
+          color: $primary;
+          line-height: 1;
+          margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+          color: #666;
+          font-size: 0.9rem;
+          font-weight: 500;
+        }
+      }
+    }
+
+    .difference-image {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+  }
+}
+
+// ====================================
+// URGENT CTA (Redesigned)
+// ====================================
+.urgent-cta {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, $accent 0%, color.adjust($accent, $lightness: -15%) 100%);
+  color: white;
+  text-align: center;
+
+  .cta-content {
+    max-width: 800px;
+    margin: 0 auto;
+
+    .cta-header {
+      margin-bottom: 3rem;
+
+      .cta-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 0.5rem 1.5rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+      }
+
+      p {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        margin-bottom: 0;
+        opacity: 0.9;
+      }
+    }
+
+    .cta-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+
+      .cta-feature {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+
+        .feature-icon {
+          font-size: 2.5rem;
+        }
+
+        .feature-text {
+          text-align: center;
+
+          strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+          }
+
+          span {
+            font-size: 0.9rem;
+            opacity: 0.8;
+          }
+        }
+      }
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+
+      .btn {
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        min-width: 200px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: none;
+        cursor: pointer;
+
+        &.primary {
+          background: white;
+          color: $accent;
+
+          &:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+          }
+        }
+
+        &.secondary {
+          background: transparent;
+          color: white;
+          border: 2px solid white;
+
+          &:hover {
+            background: white;
+            color: $accent;
+            transform: translateY(-2px);
+          }
+        }
+      }
+    }
+  }
+}
+
+// ====================================
+// STORIES SECTION (Redesigned)
+// ====================================
+.stories-section {
+  padding: 5rem 0;
+  background: white;
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+
+    .header-content {
+      h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: $dark;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, $dark 0%, $primary 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      p {
+        font-size: 1.1rem;
+        color: #666;
+        margin: 0;
+        max-width: 500px;
+      }
+    }
+
+    .view-all-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: $primary;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+
+      svg {
+        width: 16px;
+        height: 16px;
+        transition: transform 0.3s ease;
+      }
+
+      &:hover {
+        color: color.adjust($primary, $lightness: -10%);
+
+        svg {
+          transform: translateX(3px);
+        }
+      }
+    }
+  }
+
+  .stories-container {
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .story-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border: 1px solid $border;
+
+      &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .story-image {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.5s ease;
+        }
+
+        .story-badge {
+          position: absolute;
+          top: 1rem;
+          left: 1rem;
+          background: $primary;
+          color: white;
+          padding: 0.4rem 1rem;
+          border-radius: 50px;
+          font-size: 0.75rem;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+
+        .story-date {
+          position: absolute;
+          top: 1rem;
+          right: 1rem;
+          background: rgba(0, 0, 0, 0.7);
+          color: white;
+          padding: 0.4rem 0.8rem;
+          border-radius: 50px;
+          font-size: 0.75rem;
+          font-weight: 500;
+        }
+
+        &:hover img {
+          transform: scale(1.05);
+        }
+      }
+
+      .story-content {
+        padding: 1.5rem;
+
+        h3 {
+          font-size: 1.2rem;
+          font-weight: 600;
+          color: $dark;
+          margin-bottom: 1rem;
+          line-height: 1.4;
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+
+        p {
+          color: #666;
+          line-height: 1.6;
+          margin-bottom: 1.5rem;
+          font-size: 0.95rem;
+          display: -webkit-box;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+
+        .story-link {
+          color: $primary;
+          font-weight: 600;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-size: 0.9rem;
+          transition: all 0.3s ease;
+
+          svg {
+            width: 14px;
+            height: 14px;
+            transition: transform 0.3s ease;
+          }
+
+          &:hover {
+            color: color.adjust($primary, $lightness: -10%);
+
+            svg {
+              transform: translateX(3px);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// ... (Keep existing button styles and responsive design)
+
+// RESPONSIVE DESIGN UPDATES
+@media (max-width: 768px) {
+  .make-difference-section {
+    padding: 3rem 0;
+
+    .difference-content {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .difference-visual .impact-stats {
+      flex-direction: column;
+      gap: 1.5rem;
+      text-align: center;
+    }
+  }
+
+  .urgent-cta {
+    padding: 3rem 0;
+
+    .cta-features {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-actions {
+      flex-direction: column;
+      align-items: center;
+
+      .btn {
+        width: 100%;
+        max-width: 250px;
+      }
+    }
+  }
+
+  .stories-section {
+    padding: 3rem 0;
+
+    .section-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+
+      .view-all-link {
+        align-self: flex-start;
+      }
+    }
+
+    .stories-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

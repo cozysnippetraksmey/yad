@@ -1,0 +1,25 @@
+<div class="news-card">
+  <div class="card-image">
+    <img [src]="news.img" [alt]="news.title" loading="lazy">
+    <div class="card-overlay">
+      <span class="category-badge" [class]="news.category.toLowerCase()">{{ news.category }}</span>
+    </div>
+  </div>
+
+  <div class="card-content">
+    <div class="card-meta">
+      <small class="news-date">{{ news.date }}</small>
+    </div>
+
+    <h3 class="news-title">{{ news.title }}</h3>
+
+    <p class="news-excerpt">{{ news.excerpt }}</p>
+
+    <a class="read-more-link">
+      Read More
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 12h14m-7-7 7 7-7 7"/>
+      </svg>
+    </a>
+  </div>
+</div>

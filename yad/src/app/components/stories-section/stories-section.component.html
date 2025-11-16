@@ -1,0 +1,42 @@
+<section class="stories-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="header-content">
+        <h2>Recent Impact Stories</h2>
+        <p>Discover how your support is creating real change in communities around the world</p>
+      </div>
+      <a routerLink="/news" class="view-all-link">
+        View All Stories
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14m-7-7 7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="stories-container">
+      <div class="stories-grid">
+        @for (newsItem of news; track newsItem.title; let i = $index) {
+          @if (i < 4) {
+            <article class="story-card">
+              <div class="story-image">
+                <img [src]="newsItem.img" [alt]="newsItem.title" loading="lazy">
+                <div class="story-badge">{{ newsItem.category }}</div>
+                <div class="story-date">{{ newsItem.date }}</div>
+              </div>
+              <div class="story-content">
+                <h3>{{ newsItem.title }}</h3>
+                <p>{{ newsItem.excerpt }}</p>
+                <a [routerLink]="'/news'" class="story-link">
+                  Read Full Story
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14m-7-7 7 7-7 7"/>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          }
+        }
+      </div>
+    </div>
+  </div>
+</section>

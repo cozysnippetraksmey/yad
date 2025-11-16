@@ -1,0 +1,61 @@
+<!-- MODERN HERO WITH BETTER TEXT -->
+<!-- UPDATED HERO SECTION TO MATCH ABOUT PAGE -->
+<section class="about-hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">Our Programs</div>
+      <h1 class="hero-title">Transforming Lives Through Purposeful Programs</h1>
+      <p class="hero-description">From education to healthcare, we're building sustainable solutions that create real change in communities across 25 countries and counting.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">50K+</div>
+        <div class="stat-label">Lives Transformed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">25</div>
+        <div class="stat-label">Countries Reached</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">95%</div>
+        <div class="stat-label">Program Success</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS GRID (unchanged) -->
+<section class="programs-section">
+  <div class="container">
+    <div class="programs-grid">
+      @for (program of PROGRAMS; track program.title) {
+        <app-program-card [program]="program"></app-program-card>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- UPDATED CTA SECTION -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-content">
+      <div class="cta-badge">Join Our Mission</div>
+      <h2 class="cta-title">Create Lasting Change Together</h2>
+      <p class="cta-text">
+        Your support transforms possibilities into realities—educating children,
+        healing families, and building thriving communities for generations to come.
+      </p>
+      <div class="cta-actions">
+        <button class="btn primary" routerLink="/donate">
+          Make a Difference
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14m-7-7 7 7-7 7"/>
+          </svg>
+        </button>
+        <button class="btn outline" routerLink="/get-involved">
+          Partner With Us
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

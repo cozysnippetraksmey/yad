@@ -1,0 +1,193 @@
+<section class="donate-section">
+  <div class="container">
+    <div class="donate-card">
+      <!-- Left Side: Donation Form -->
+      <div class="donation-form">
+        <div class="form-header">
+          <div class="badge">Make an Impact</div>
+          <h2>Your Donation Changes Lives</h2>
+          <p>Choose an amount and see the immediate difference you'll make in communities worldwide.</p>
+        </div>
+
+        <!-- Amount Selection -->
+        <div class="amount-section">
+          <label>Select Amount</label>
+          <div class="amount-grid">
+            <button class="amount-option" [class.active]="selectedAmount === 25" (click)="selectAmount(25)">
+              <span class="amount">$25</span>
+              <span class="impact">Feeds a family for a week</span>
+            </button>
+            <button class="amount-option" [class.active]="selectedAmount === 50" (click)="selectAmount(50)">
+              <span class="amount">$50</span>
+              <span class="impact">Provides clean water for 5 people</span>
+            </button>
+            <button class="amount-option" [class.active]="selectedAmount === 100" (click)="selectAmount(100)">
+              <span class="amount">$100</span>
+              <span class="impact">School supplies for 10 children</span>
+            </button>
+            <button class="amount-option" [class.active]="selectedAmount === 250" (click)="selectAmount(250)">
+              <span class="amount">$250</span>
+              <span class="impact">Medical kit for a village</span>
+            </button>
+            <button class="amount-option" [class.active]="selectedAmount === 500" (click)="selectAmount(500)">
+              <span class="amount">$500</span>
+              <span class="impact">Builds a water well</span>
+            </button>
+            <button class="amount-option" [class.active]="selectedAmount === 1000" (click)="selectAmount(1000)">
+              <span class="amount">$1000</span>
+              <span class="impact">Supports a classroom for a month</span>
+            </button>
+          </div>
+
+          <div class="custom-amount">
+            <label>Or enter custom amount</label>
+            <div class="input-wrapper">
+              <span class="currency">$</span>
+              <input
+                type="number"
+                placeholder="Enter amount"
+                [value]="customAmount"
+                (input)="onCustomAmountChange($event)"
+                (focus)="onCustomAmountFocus()"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Selection -->
+        <div class="category-section">
+          <label>Where would you like to help? (Optional)</label>
+          <div class="category-grid">
+            <button class="category-option" [class.active]="selectedCategory === 'healthcare'" (click)="selectCategory('healthcare')">
+              <div class="category-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.28 2,8.5C2,5.42 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.09C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.42 22,8.5C22,12.28 18.6,15.36 13.45,20.04L12,21.35Z"/>
+                </svg>
+              </div>
+              <span>Healthcare</span>
+            </button>
+            <button class="category-option" [class.active]="selectedCategory === 'education'" (click)="selectCategory('education')">
+              <div class="category-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18C5,17.18 8,16 12,16C16,16 19,17.18 19,17.18V13.18L12,16L5,13.18Z"/>
+                </svg>
+              </div>
+              <span>Education</span>
+            </button>
+            <button class="category-option" [class.active]="selectedCategory === 'community'" (click)="selectCategory('community')">
+              <div class="category-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16,4C16,2.89 16.89,2 18,2C19.11,2 20,2.89 20,4C20,5.11 19.11,6 18,6C16.89,6 16,5.11 16,4M20,22V16H16.5L14.84,14.34C15.26,13.74 15.5,13 15.5,12.2V9.8C15.5,8.9 16.4,8.2 17.5,8.2C17.83,8.2 18.15,8.28 18.43,8.41L21,9.5V22M12.5,11.25C13.33,11.25 14,10.58 14,9.75C14,8.92 13.33,8.25 12.5,8.25C11.67,8.25 11,8.92 11,9.75C11,10.58 11.67,11.25 12.5,11.25M5,6C3.89,6 3,6.89 3,8C3,9.11 3.89,10 5,10C6.11,10 7,9.11 7,8C7,6.89 6.11,6 5,6M7,22V16H5V22M7,12V10.5C7,9.67 6.33,9 5.5,9H4.5C3.67,9 3,9.67 3,10.5V12H7Z"/>
+                </svg>
+              </div>
+              <span>Community</span>
+            </button>
+            <button class="category-option" [class.active]="selectedCategory === 'environment'" (click)="selectCategory('environment')">
+              <div class="category-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12,2L13,6H11L12,2M17,12C17,10.9 16.1,10 15,10C13.9,10 13,10.9 13,12C13,12.5 13.2,12.9 13.5,13.3L15,16H17L18.5,13.3C18.8,12.9 19,12.5 19,12C19,10.9 18.1,10 17,10M7,12C7,10.9 6.1,10 5,10C3.9,10 3,10.9 3,12C3,12.5 3.2,12.9 3.5,13.3L5,16H7L8.5,13.3C8.8,12.9 9,12.5 9,12M12,14C10.9,14 10,14.9 10,16C10,17.1 10.9,18 12,18C13.1,18 14,17.1 14,16C14,14.9 13.1,14 12,14Z"/>
+                </svg>
+              </div>
+              <span>Environment</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Donate Button -->
+        <button class="donate-btn primary" (click)="processDonation()">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12,2L15.09,8.26L22,9.27L17,14.14L18.18,21.02L12,17.77L5.82,21.02L7,14.14L2,9.27L8.91,8.26L12,2Z"/>
+          </svg>
+          Donate ${{getDonationAmount()}} Now
+        </button>
+
+        <!-- Trust Indicators -->
+        <div class="trust-indicators">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.6 14.8,10V10.7C15.4,10.9 16,11.3 16,12C16,13.1 15.1,14 14,14C13.8,14 13.5,13.9 13.3,13.8L12,13L10.7,13.8C10.5,13.9 10.2,14 10,14C8.9,14 8,13.1 8,12C8,11.3 8.6,10.9 9.2,10.7V10C9.2,8.6 10.6,7 12,7Z"/>
+            </svg>
+            <span>Secure & Encrypted</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9,12L11,14L15,10M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>
+            </svg>
+            <span>Tax-Deductible</span>
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.22,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.22,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.68 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"/>
+            </svg>
+            <span>100% to Programs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side: Impact Visualization -->
+      <div class="impact-visual">
+        <div class="impact-header">
+          <h3>Your ${{getDonationAmount()}} Provides</h3>
+          <p>See the immediate impact of your generosity</p>
+        </div>
+
+        <div class="impact-items">
+          <div class="impact-item" *ngIf="getDonationAmount() >= 25">
+            <div class="impact-icon food">🍽️</div>
+            <div class="impact-content">
+              <strong>Food for {{Math.floor(getDonationAmount() / 25)}} families</strong>
+              <span>Nutritious meals for one week</span>
+            </div>
+          </div>
+
+          <div class="impact-item" *ngIf="getDonationAmount() >= 50">
+            <div class="impact-icon water">💧</div>
+            <div class="impact-content">
+              <strong>Clean water for {{Math.floor(getDonationAmount() / 10)}} people</strong>
+              <span>Safe drinking water access</span>
+            </div>
+          </div>
+
+          <div class="impact-item" *ngIf="getDonationAmount() >= 100">
+            <div class="impact-icon education">📚</div>
+            <div class="impact-content">
+              <strong>Education for {{Math.floor(getDonationAmount() / 10)}} children</strong>
+              <span>School supplies and resources</span>
+            </div>
+          </div>
+
+          <div class="impact-item" *ngIf="getDonationAmount() >= 250">
+            <div class="impact-icon medical">🏥</div>
+            <div class="impact-content">
+              <strong>Medical care for villages</strong>
+              <span>Essential healthcare supplies</span>
+            </div>
+          </div>
+
+          <div class="default-impact" *ngIf="getDonationAmount() < 25">
+            <div class="impact-icon star">⭐</div>
+            <div class="impact-content">
+              <strong>Every dollar makes a difference</strong>
+              <span>Your support transforms lives in meaningful ways</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="impact-stats">
+          <div class="impact-stat">
+            <div class="stat-number">{{getDonationAmount() * 4}}</div>
+            <div class="stat-label">Meals Provided</div>
+          </div>
+          <div class="impact-stat">
+            <div class="stat-number">{{getDonationAmount() * 2}}</div>
+            <div class="stat-label">Lives Impacted</div>
+          </div>
+          <div class="impact-stat">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Direct to Aid</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

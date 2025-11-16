@@ -1,0 +1,267 @@
+// UPDATED HERO SECTION
+.impact-hero {
+  padding: 6rem 0 4rem;
+  background: linear-gradient(135deg, #f8fffe 0%, #f0f9f8 100%);
+  text-align: center;
+
+  .hero-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: $dark;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+    color: #666;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+// NEW COMMUNITY REACH SECTION
+.community-reach {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, #f8fffe 0%, #f0f9f8 100%);
+
+  .reach-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+
+    .reach-visual {
+      .location-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+        .location-image {
+          height: 200px;
+          overflow: hidden;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+
+        .location-info {
+          padding: 1.5rem;
+
+          h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: $dark;
+            margin-bottom: 1.5rem;
+          }
+
+          .location-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+
+            .location-stat {
+              text-align: center;
+
+              strong {
+                display: block;
+                font-size: 1.5rem;
+                font-weight: 700;
+                color: $primary;
+                margin-bottom: 0.25rem;
+              }
+
+              span {
+                font-size: 0.8rem;
+                color: #666;
+                line-height: 1.3;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .reach-details {
+      h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: $dark;
+        margin-bottom: 2rem;
+      }
+
+      .region-list {
+        .region-item {
+          background: white;
+          padding: 1.5rem;
+          border-radius: 12px;
+          margin-bottom: 1rem;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+
+          .region-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+
+            .region-name {
+              font-weight: 600;
+              color: $dark;
+            }
+
+            .region-count {
+              font-size: 0.9rem;
+              color: $primary;
+              font-weight: 600;
+            }
+          }
+
+          .region-communities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+
+            .community-tag {
+              background: rgba($primary, 0.1);
+              color: $primary;
+              padding: 0.3rem 0.8rem;
+              border-radius: 50px;
+              font-size: 0.8rem;
+              font-weight: 500;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// UPDATED CTA SECTION
+.impact-cta {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, #0a2a22 0%, #1a3a32 100%);
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  // Subtle pattern like footer
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(0, 184, 169, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .cta-content {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+      opacity: 0.9;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+
+      .btn {
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        min-width: 180px;
+        border: none;
+        cursor: pointer;
+
+        &.primary {
+          background: $accent;
+          color: white;
+
+          &:hover {
+            background: color.adjust($accent, $lightness: -10%);
+            transform: translateY(-2px);
+          }
+        }
+
+        &.secondary {
+          background: transparent;
+          color: white;
+          border: 2px solid white;
+
+          &:hover {
+            background: white;
+            color: $dark;
+          }
+        }
+      }
+    }
+  }
+}
+
+// RESPONSIVE UPDATES
+@media (max-width: 768px) {
+  .impact-hero {
+    padding: 5rem 0 3rem;
+
+    .hero-title {
+      font-size: 2.2rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+    }
+  }
+
+  .community-reach {
+    padding: 3rem 0;
+
+    .reach-content {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  .impact-cta {
+    padding: 3rem 0;
+
+    .cta-content h2 {
+      font-size: 2rem;
+    }
+
+    .cta-actions {
+      flex-direction: column;
+      align-items: center;
+
+      .btn {
+        width: 100%;
+        max-width: 250px;
+      }
+    }
+  }
+}

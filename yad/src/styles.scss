@@ -1,0 +1,73 @@
+@use 'sass:math';
+
+
+$primary: #00b8a9;
+$accent: #ff6b35;
+$dark: #1a1a1a;
+$light: #ffffff;
+$text: #2d3748;
+$gray: #f8f9fa;
+$border: #e2e8f0;
+
+:root {
+  --primary: #{$primary};
+  --accent: #{$accent};
+  --dark: #{$dark};
+  --light: #{$light};
+  --text: #{$text};
+  --radius: 16px;
+  --shadow-sm: 0 4px 6px -1px rgba(0,0,0,.1);
+  --shadow-md: 0 10px 15px -3px rgba(0,0,0,.1);
+  --shadow-lg: 0 20px 25px -5px rgba(0,0,0,.1);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Inter', system-ui, sans-serif;
+  --font-serif: 'Georgia', serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: $gray;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin: 0 0 1rem;
+}
+
+button, a {
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* FIXED CONTAINER — THIS IS THE KEY */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  width: 100%; /* ← Important */
+}
+
+html {
+  scroll-padding-top: 80px; // For anchor links to account for fixed navbar
+}
+
+body {
+  padding-top: 80px; // Space for fixed navbar
+}

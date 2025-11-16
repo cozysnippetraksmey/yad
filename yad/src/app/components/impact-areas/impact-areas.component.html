@@ -1,0 +1,100 @@
+<section class="impact-areas-section">
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header">
+      <div class="header-badge">Our Focus</div>
+      <h2 class="section-title">Our Impact Areas</h2>
+      <p class="section-description">
+        Creating sustainable change through targeted programs that address the most pressing needs
+        in communities worldwide. Each area represents a pillar of our comprehensive approach to development.
+      </p>
+    </div>
+
+    <!-- Impact Areas Grid -->
+    <div class="impact-grid">
+      @for (program of programs; track program.title; let i = $index) {
+        @if (i < 6) {
+          <div class="impact-card" [class]="'impact-' + (i + 1)">
+            <div class="card-header">
+              <div class="card-badge">{{ program.badge }}</div>
+              <div class="card-icon">
+                @switch (program.icon) {
+                  @case ('graduation-cap') {
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18C5 17.18 8 16 12 16C16 16 19 17.18 19 17.18V13.18L12 16L5 13.18Z"/>
+                    </svg>
+                  }
+                  @case ('heart') {
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.28 2,8.5C2,5.42 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.09C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.42 22,8.5C22,12.28 18.6,15.36 13.45,20.04L12,21.35Z"/>
+                    </svg>
+                  }
+                  @case ('droplet') {
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12,20A6,6 0 0,1 6,14C6,10 12,3.25 12,3.25C12,3.25 18,10 18,14A6,6 0 0,1 12,20Z"/>
+                    </svg>
+                  }
+                  @case ('users') {
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M16 4C16 2.9 16.9 2 18 2S20 2.9 20 4 19.1 6 18 6 16 5.1 16 4M20 22V16H22.5L20 8.4C19.7 7.6 19 7 18.1 7H18C17.1 7 16.4 7.6 16.1 8.4L13.5 16H14V22H20M12.5 11C12.5 10.2 13.2 9.5 14 9.5S15.5 10.2 15.5 11 14.8 12.5 14 12.5 12.5 11.8 12.5 11M5.5 6C6.6 6 7.5 5.1 7.5 4S6.6 2 5.5 2 3.5 2.9 3.5 4 4.4 6 5.5 6M7.5 22V15H9V9C9 7.9 8.1 7 7 7H4C2.9 7 2 7.9 2 9V15H3.5V22H7.5M14 9C12.9 9 12 8.1 12 7V4C12 2.9 12.9 2 14 2H16C17.1 2 18 2.9 18 4V7C18 8.1 17.1 9 16 9H14Z"/>
+                    </svg>
+                  }
+                  @case ('sprout') {
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M2,22V20C2,20 7,18 12,18C17,18 22,20 22,20V22H2M11.3,9.1C10.1,5.2 4,6.1 4,6.1C4,6.1 4.2,13.9 9.9,12.7C9.5,9.7 11.3,9.1 11.3,9.1M7.5,10.5C8.1,8.8 7.2,6.3 5.8,6.3C5.8,6.3 4.3,8.8 5.1,11.2C6.2,11.4 7.5,10.5 7.5,10.5M12,4C12.9,2.3 15.4,2.1 15.4,2.1C15.4,2.1 16.7,5.4 15.5,7.5C14.3,7.6 12,6.3 12,4M18,6.3C19.4,6.3 20.3,8.8 19.7,10.5C18.9,10.7 17.6,11.6 18.4,9.2C19.2,6.8 18,6.3 18,6.3M16,11.2C17.1,11.4 18.4,10.5 18.4,10.5C19,8.8 18.1,6.3 16.7,6.3C16.7,6.3 15.2,8.8 16,11.2Z"/>
+                    </svg>
+                  }
+                  @case ('code') {
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M14.6,16.6L19.2,12L14.6,7.4L16,6L22,12L16,18L14.6,16.6M9.4,16.6L4.8,12L9.4,7.4L8,6L2,12L8,18L9.4,16.6Z"/>
+                    </svg>
+                  }
+                }
+              </div>
+            </div>
+
+            <div class="card-content">
+              <h3 class="card-title">{{ program.title }}</h3>
+              <p class="card-description">{{ program.desc }}</p>
+
+              <div class="impact-stats">
+                <div class="impact-stat">
+                  <span class="stat-number">{{ getRandomImpactNumber() }}+</span>
+                  <span class="stat-label">Lives Changed</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <a [routerLink]="'/programs'" class="card-link">
+                Learn More
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14m-7-7 7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        }
+      }
+    </div>
+
+    <!-- Call to Action -->
+    <div class="section-cta">
+      <div class="cta-content">
+        <h3>Ready to Make an Impact?</h3>
+        <p>Join us in creating sustainable change across all our program areas</p>
+        <div class="cta-actions">
+          <button class="cta-btn primary" routerLink="/programs">
+            Explore All Programs
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14m-7-7 7 7-7 7"/>
+            </svg>
+          </button>
+          <button class="cta-btn outline" routerLink="/get-involved">
+            Get Involved
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

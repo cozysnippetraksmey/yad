@@ -1,0 +1,195 @@
+@use 'sass:color';
+@use '../../../styles' as *;
+
+.navbar {
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+
+.logo {
+  color: $primary;
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 2rem;
+
+  .menu-link {
+    color: $dark;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 0.5rem 0;
+    transition: color 0.2s ease;
+
+    &.active,
+    &:hover {
+      color: $primary;
+    }
+  }
+}
+
+.donate-btn {
+  background: $accent;
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+
+  &:hover {
+    background: color.adjust($accent, $lightness: -10%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+  }
+
+  &.mobile {
+    width: 90%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    margin: 1rem auto 0;
+    display: block;
+    border-radius: 50px;
+    box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+    }
+  }
+}
+
+.desktop {
+  display: block;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  padding: 0.5rem;
+  background: transparent;
+  border: none;
+
+  .bar {
+    width: 22px;
+    height: 2px;
+    background: $dark;
+    border-radius: 1px;
+    transition: 0.3s;
+  }
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  background: white;
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transform: translateY(-10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 999;
+
+  &.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 1rem 0;
+  }
+
+  .mobile-menu-item {
+    margin: 0;
+
+    a {
+      color: $dark;
+      font-size: 1.1rem;
+      font-weight: 500;
+      display: block;
+      padding: 0.8rem 1.5rem;
+      text-decoration: none;
+      transition: background 0.2s ease;
+
+      &.active,
+      &:hover {
+        color: $primary;
+        background: #f8f9fa;
+      }
+    }
+  }
+
+  .donate-item {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid #e2e8f0;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu, .donate-btn.desktop {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .hamburger.open {
+    .bar:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    .bar:nth-child(2) {
+      opacity: 0;
+    }
+    .bar:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+  }
+
+  .container {
+    height: 80px;
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .mobile-menu .mobile-menu-item a {
+    font-size: 1rem;
+    padding: 0.7rem 1.5rem;
+  }
+}

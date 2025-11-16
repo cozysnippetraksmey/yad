@@ -1,0 +1,110 @@
+<!-- HERO SECTION -->
+<section class="news-hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">Latest Updates</div>
+      <h1 class="hero-title">News & Stories</h1>
+      <p class="hero-description">Stay updated with our latest initiatives, impact stories, and community developments from around the world.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">{{ allNews.length }}+</div>
+        <div class="stat-label">Stories Published</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">25</div>
+        <div class="stat-label">Countries Covered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">50K+</div>
+        <div class="stat-label">Readers Monthly</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS FILTER AND GRID SECTION -->
+<section class="news-main">
+  <div class="container">
+    <!-- Filter Controls -->
+    <div class="news-controls">
+      <div class="filter-buttons">
+        @for (category of categories; track category) {
+          <button
+            class="filter-btn"
+            [class.active]="activeFilter() === category"
+            (click)="filterNews(category)">
+            {{ category === 'all' ? 'All News' : category }}
+          </button>
+        }
+      </div>
+
+      <div class="search-box">
+        <input
+          type="text"
+          placeholder="Search news..."
+          class="search-input"
+          (input)="onSearch($any($event.target).value)">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Results Count -->
+    <div class="results-count">
+      <p>Showing {{ filteredNews().length }} of {{ allNews.length }} stories</p>
+    </div>
+
+    <!-- News Grid -->
+    <div class="news-grid-container">
+      @if (filteredNews().length > 0) {
+        <div class="news-grid">
+          @for (newsItem of filteredNews(); track newsItem.title) {
+            <app-news-card [news]="newsItem"></app-news-card>
+          }
+        </div>
+      } @else {
+        <div class="no-results">
+          <div class="no-results-icon">🔍</div>
+          <h3>No stories found</h3>
+          <p>Try adjusting your search or filter criteria</p>
+          <button class="clear-filters-btn" (click)="filterNews('all')">
+            Clear All Filters
+          </button>
+        </div>
+      }
+    </div>
+
+    <!-- Load More Button (for future pagination) -->
+    @if (filteredNews().length > 6) {
+      <div class="load-more-section">
+        <button class="load-more-btn">
+          Load More Stories
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+          </svg>
+        </button>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- NEWSLETTER CTA -->
+<section class="newsletter-cta">
+  <div class="container">
+    <div class="cta-content">
+      <div class="cta-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+      </div>
+      <h2>Stay Informed</h2>
+      <p>Get the latest updates and impact stories delivered directly to your inbox.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
